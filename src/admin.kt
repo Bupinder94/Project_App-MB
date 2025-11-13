@@ -1,6 +1,4 @@
-// COM534 - Member B
-// Author: [Your Name]
-// Role: Admin features (view, add, edit destinations, change prices)
+
 
 package ticketmachine
 
@@ -83,9 +81,37 @@ class Admin(private val machine: TicketMachine) {
         print("Enter return price: ")
         val ret = readlnOrNull()?.toDoubleOrNull() ?: 0.0
 
+        if (name.isNotEmpty() && single > 0 && ret > 0) {
+            machine.addStation(name, single, ret)
+            println("✅ Station '$name' added successfully.")
+        } else {
+            println("⚠️ Invalid details, station not added.")
+        }
+    }
+
+    private fun editDestination() {
+        print("Enter existing station name to edit: ")
+        val oldName = readlnOrNull()?.trim().orEmpty()
+        print("Enter new station name: ")
+        val newName = readlnOrNull()?.trim().orEmpty()
+        print("Enter new single price: ")
+        val newSingle = readlnOrNull()?.toDoubleOrNull() ?: 0.0
+        print("Enter new return price: ")
+        val newReturn = readlnOrNull()?.toDoubleOrNull() ?: 0.0
+
+        val ok = machine.editStation(oldName, newName, newSingle, newReturn)
+        if (ok) println("✅ Station '$oldName' updated successfully.")
+        else println("⚠️ Station not found.")
+    }
+
+    private fun changeAllPrices() {
+        print("Enter multiplier (e.g. 1.1 = +10%, 0.9 = -10%): ")
+        val factor = readlnOrNull()?.toDoubleOrNull() ?: 1.0
+        machine.changeAllPrices(factor)
+        println("✅ All prices updated by factor $factor.")
     }
 }
-// Quick test harness for Member B
+
 
 
 fun main() {
